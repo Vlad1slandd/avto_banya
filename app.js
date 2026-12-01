@@ -15,8 +15,11 @@
     selectedServices: new Set(),
     selectedExtras: new Set(),
     bodyType: "Седан / хэтчбек",
+    bodyMultiplier: 1,
     note: "",
-    lastTotal: 0
+    displayedTotal: 0,
+    targetTotal: 0,
+    rafId: 0
   };
 
   const formatRub = (value) => `${value.toLocaleString("ru-RU")} ₽`;
@@ -107,12 +110,62 @@
     }
   }
 
-  const buildWhatsAppUrl = () => {
-    const lines = ["Здравствуйте! Расчёт стоимости на сайте АвтоБаня · PAV Deteiling:"];
-    const total = Array.from(state.selectedServices).reduce(
+  const calculateTargetTotal = () => {
+    const baseSum = Array.from(state.selectedServices).reduce(
       (sum, id) => sum + (SERVICES[id]?.price ?? 0),
       0
     );
+    if (baseSum === 0) return 0;
+    return Math.round((baseSum * state.bodyMultiplier) / 50) * 50;
+  };
+
+  const animateTotal = (toValue) => {
+    if (!totalEl) return;
+    if (state.rafId) {
+      window.cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+    }
+
+    const fromValue = state.displayedTotal;
+    if (fromValue === toValue) {
+      totalEl.textContent = `ОТ ${formatRub(toValue)}`;
+      return;
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      state.displayedTotal = toValue;
+      totalEl.textContent = `ОТ ${formatRub(toValue)}`;
+      return;
+    }
+
+    const duration = 420;
+    const startTime = performance.now();
+    totalEl.classList.add("is-updated");
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(fromValue + (toValue - fromValue) * eased);
+      state.displayedTotal = current;
+      totalEl.textContent = `ОТ ${formatRub(current)}`;
+
+      if (progress < 1) {
+        state.rafId = window.requestAnimationFrame(step);
+      } else {
+        state.displayedTotal = toValue;
+        totalEl.textContent = `ОТ ${formatRub(toValue)}`;
+        totalEl.classList.remove("is-updated");
+        state.rafId = 0;
+      }
+    };
+
+    state.rafId = window.requestAnimationFrame(step);
+  };
+
+  const buildWhatsAppUrl = () => {
+    const lines = ["Здравствуйте! Расчёт стоимости на сайте АвтоБаня · PAV Deteiling:"];
+    const total = calculateTargetTotal();
 
     if (state.selectedServices.size > 0) {
       lines.push("Основные услуги:");
@@ -148,10 +201,7 @@
   };
 
   const syncCalculatorUI = () => {
-    let total = 0;
-    state.selectedServices.forEach((id) => {
-      total += SERVICES[id]?.price ?? 0;
-    });
+    const total = calculateTargetTotal();
 
     cardEls.forEach((card) => {
       const id = card.dataset.serviceId;
@@ -186,13 +236,9 @@
       resetBtn.hidden = !hasAny && !state.note.trim();
     }
 
-    if (totalEl) {
-      totalEl.textContent = total > 0 ? `ОТ ${formatRub(total)}` : extraCount > 0 ? "ПО ЗАПРОСУ" : "ОТ 0 ₽";
-      if (total !== state.lastTotal) {
-        totalEl.classList.add("is-updated");
-        window.setTimeout(() => totalEl.classList.remove("is-updated"), 220);
-        state.lastTotal = total;
-      }
+    if (total !== state.targetTotal || (total === 0 && state.displayedTotal !== 0)) {
+      state.targetTotal = total;
+      animateTotal(total);
     }
 
     if (summaryEl) {
@@ -202,7 +248,11 @@
         const parts = [];
         if (coreCount > 0) parts.push(`услуг: ${coreCount}`);
         if (extraCount > 0) parts.push(`доп. опций: ${extraCount} (уточнит мастер)`);
-        summaryEl.textContent = `Выбрано — ${parts.join(", ")}`;
+        const multNote =
+          coreCount > 0 && state.bodyMultiplier > 1
+            ? ` · ${state.bodyType.split(" ")[0]} (+${Math.round((state.bodyMultiplier - 1) * 100)}%)`
+            : "";
+        summaryEl.textContent = `Выбрано — ${parts.join(", ")}${multNote}`;
       }
     }
 
@@ -244,6 +294,7 @@
   bodyTypeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       state.bodyType = btn.dataset.bodyType || "Седан / хэтчбек";
+      state.bodyMultiplier = Number(btn.dataset.bodyMult) || 1;
       bodyTypeButtons.forEach((other) => {
         const isCurrent = other === btn;
         other.classList.toggle("is-active", isCurrent);
