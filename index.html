@@ -410,6 +410,21 @@
             </div>
           </div>
 
+          <div class="calc-consent">
+            <label class="consent-label" for="consent-checkbox">
+              <input type="checkbox" id="consent-checkbox" class="consent-input" required>
+              <span class="consent-box" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+              </span>
+              <span class="consent-text">
+                Даю согласие на обработку персональных данных и соглашаюсь с
+                <button type="button" class="consent-link" data-open-legal="tab-policy">Политикой конфиденциальности</button>
+                в соответствии с 152-ФЗ.
+              </span>
+            </label>
+            <p class="consent-error" id="consent-error" hidden>Для отправки расчёта необходимо подтвердить согласие на обработку персональных данных (152-ФЗ).</p>
+          </div>
+
           <div class="calc-summary">
             <div class="calc-total-block">
               <span class="calc-total-caption" id="calc-selection-summary">Выберите услуги выше или сразу напишите мастеру</span>
@@ -417,8 +432,9 @@
             </div>
 
             <a
-              class="btn btn-primary calc-submit"
+              class="btn btn-primary calc-submit is-disabled"
               id="calc-wa-submit"
+              aria-disabled="true"
               href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B2%20%D0%90%D0%B2%D1%82%D0%BE%D0%91%D0%B0%D0%BD%D0%B5%20%C2%B7%20PAV%20Deteiling."
               target="_blank"
               rel="noopener noreferrer"
@@ -630,17 +646,18 @@
           <span aria-hidden="true"> · </span>
           <a href="https://wa.me/79180962900" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <span aria-hidden="true"> · </span>
-          <a href="https://t.me/AvtoBany" target="_blank" rel="noopener noreferrer">Telegram @AvtoBany</a>
+          <a href="https://t.me/AvtoBany" target="_blank" rel="noopener noreferrer">@AvtoBany</a>
         </p>
         <p class="footer-law">
-          Цены на сайте носят ориентировочный характер и не являются публичной офертой (ст. 437 ГК РФ); точная стоимость зависит от класса автомобиля и состояния ЛКП. Сайт не хранит персональные данные на сторонних серверах — отправка расчёта в мессенджер инициируется пользователем в соответствии с ФЗ № 152-ФЗ.
+          Цены на сайте носят ознакомительный характер и не являются публичной офертой (ст. 437 ГК РФ).
         </p>
+        <p class="footer-rf">ХОСТИНГ И БАЗЫ ДАННЫХ — РОССИЙСКАЯ ФЕДЕРАЦИЯ (Ч. 5 СТ. 18 152-ФЗ)</p>
       </div>
 
       <nav class="footer-links" aria-label="Правовые документы (152-ФЗ и Cookie)">
-        <button type="button" class="footer-legal-link" data-open-legal="tab-policy">Политика обработки персональных данных (152-ФЗ)</button>
-        <button type="button" class="footer-legal-link" data-open-legal="tab-consent">Согласие на обработку персональных данных</button>
-        <button type="button" class="footer-legal-link" data-open-legal="tab-cookies">Положение об использовании файлов Cookie</button>
+        <button type="button" class="footer-legal-link" data-open-legal="tab-policy">Политика конфиденциальности (152-ФЗ)</button>
+        <button type="button" class="footer-legal-link" data-open-legal="tab-consent">Пользовательское соглашение и оферта</button>
+        <button type="button" class="footer-legal-link" data-open-legal="tab-cookies">Политика файлов Cookie</button>
       </nav>
     </div>
   </footer>
@@ -648,7 +665,10 @@
   <div class="legal-modal" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
     <div class="legal-modal-box">
       <div class="legal-modal-head">
-        <h2 class="legal-modal-title" id="legal-modal-title">ПРАВОВАЯ ИНФОРМАЦИЯ</h2>
+        <div>
+          <span class="legal-modal-badge">152-ФЗ РФ · ЗАЩИТА ПЕРСОНАЛЬНЫХ ДАННЫХ</span>
+          <h2 class="legal-modal-title" id="legal-modal-title">ПРАВОВАЯ ИНФОРМАЦИЯ</h2>
+        </div>
         <button type="button" class="legal-modal-close" id="legal-modal-close" aria-label="Закрыть окно">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
@@ -656,44 +676,68 @@
         </button>
       </div>
 
-      <div class="legal-tablist" role="tablist" aria-label="Разделы 152-ФЗ и Cookie">
-        <button type="button" class="legal-tab is-active" role="tab" id="tab-policy" aria-selected="true" aria-controls="panel-policy">Политика 152-ФЗ</button>
-        <button type="button" class="legal-tab" role="tab" id="tab-consent" aria-selected="false" aria-controls="panel-consent" tabindex="-1">Согласие на ПДн</button>
-        <button type="button" class="legal-tab" role="tab" id="tab-cookies" aria-selected="false" aria-controls="panel-cookies" tabindex="-1">Файлы Cookie</button>
+      <div class="legal-tablist" role="tablist" aria-label="Разделы 152-ФЗ, соглашения и Cookie">
+        <button type="button" class="legal-tab is-active" role="tab" id="tab-policy" aria-selected="true" aria-controls="panel-policy">Политика конфиденциальности (152-ФЗ)</button>
+        <button type="button" class="legal-tab" role="tab" id="tab-consent" aria-selected="false" aria-controls="panel-consent" tabindex="-1">Пользовательское соглашение и оферта</button>
+        <button type="button" class="legal-tab" role="tab" id="tab-cookies" aria-selected="false" aria-controls="panel-cookies" tabindex="-1">Политика файлов Cookie</button>
       </div>
 
       <div class="legal-panels">
         <div class="legal-panel" role="tabpanel" id="panel-policy" aria-labelledby="tab-policy">
-          <h3>Политика обработки персональных данных (152-ФЗ)</h3>
-          <p>Настоящий сайт студии «АвтоБаня · PAV Deteiling club» носит информационный характер и не собирает, не хранит и не передаёт персональные данные на сторонние серверы.</p>
-          <p>При нажатии кнопок перехода в WhatsApp, Telegram или набора номера +7 (918) 096-29-00 пользователь самостоятельно инициирует обращение в выбранном сервисе. Полученные сведения используются исключительно для расчёта стоимости работ и записи на обслуживание в боксе по адресу: ст. Северская, ул. Западная, 11Б/Б.</p>
+          <h3>Политика обработки персональных данных</h3>
+          <div class="legal-operator-card">
+            <p><strong>Оператор персональных данных:</strong> Студия детейлинга и автомойки «АвтоБаня · PAV Deteiling club»</p>
+            <p>Адрес: Краснодарский край, ст. Северская, ул. Западная, 11Б/Б | Тел.: +7 (918) 096-29-00</p>
+            <p>Полные реквизиты Оператора (ИНН/ОГРНИП) предоставляются субъекту по запросу при оформлении заказа или договора.</p>
+          </div>
+          <p><strong>1. Общие положения:</strong><br>1.1. Настоящая Политика составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и меры защиты данных, предпринимаемые Оператором.<br>1.2. Политика применяется ко всей информации, которую Оператор может получить о посетителях настоящего веб-сайта.</p>
+          <p><strong>2. Состав и категории обрабатываемых данных:</strong><br>Оператор обрабатывает: контактный номер телефона; параметры заявки и расчёта (модель или тип кузова автомобиля, выбранные услуги, комментарий и желаемое время визита); обезличенные технические данные (файлы cookie, IP-адрес, параметры браузера).</p>
+          <p><strong>3. Цели обработки данных:</strong><br>Консультация по услугам детейлинга и трёхфазной мойки; расчёт предварительной стоимости в онлайн-калькуляторе; согласование времени записи в бокс; обработка входящих обращений и обратная связь с пользователем.</p>
+          <p><strong>4. Условия обработки, локализация в РФ и передача третьим лицам:</strong><br>4.1. Обработка осуществляется с добровольного согласия Пользователя при подтверждении чекбокса в калькуляторе, отправке заявки или обращении в сервис обмена сообщениями.<br>4.2. В соответствии с ч. 5 ст. 18 № 152-ФЗ запись, систематизация, накопление и хранение персональных данных граждан РФ осуществляются с использованием баз данных, находящихся на территории Российской Федерации.<br>4.3. Данные не передаются третьим лицам без согласия Пользователя, за исключением случаев, предусмотренных законодательством РФ.</p>
+          <p><strong>5. Права Пользователя, сроки хранения и отзыв согласия:</strong><br>Данные хранятся до исполнения заявки либо до отзыва согласия и подлежат уничтожению в течение 30 дней после отзыва. Пользователь вправе в любой момент отозвать согласие, уточнить или заблокировать данные по телефону Оператора +7 (918) 096-29-00 (срок ответа на запрос — до 10 рабочих дней).</p>
         </div>
+
         <div class="legal-panel" role="tabpanel" id="panel-consent" aria-labelledby="tab-consent" hidden>
-          <h3>Согласие на обработку персональных данных (ст. 9 152-ФЗ)</h3>
-          <p>Отправляя сформированный расчёт стоимости в WhatsApp или Telegram, вы даёте добровольное согласие на обработку сведений, указанных в сообщении (марка/тип кузова автомобиля, выбранные услуги, желаемое время визита), для связи и записи на услуги детейлинга и автомойки.</p>
-          <p>Согласие может быть отозвано в любой момент путём обращения по телефону +7 (918) 096-29-00 или в мессенджере студии.</p>
+          <h3>Пользовательское соглашение и отказ от публичной оферты</h3>
+          <p><strong>1. Сведения об исполнителе (ст. 9 ЗоЗПП) и отказ от оферты (ст. 437 ГК РФ):</strong><br>Исполнитель — студия «АвтоБаня · PAV Deteiling club», адрес: Краснодарский край, ст. Северская, ул. Западная, 11Б/Б, тел.: +7 (918) 096-29-00. Вся размещённая на сайте информация о стоимости услуг («от 800 ₽» и далее по прайсу), сроках выполнения работ, а также результаты расчёта онлайн-калькулятора носят исключительно ознакомительный характер и ни при каких условиях не являются публичной офертой в смысле ст. 437 ГК РФ.</p>
+          <p><strong>2. Порядок согласования и оплаты:</strong><br>Окончательная стоимость и длительность работ подтверждаются мастером после осмотра автомобиля и уточнения объёма работ и фиксируются при приёме автомобиля. Оплата возможна банковской картой, через систему быстрых платежей (СБП/QR) или наличными на месте.</p>
+          <p><strong>3. Отмена, перенос записи и гарантии (ст. 26.1 ЗоЗПП):</strong><br>Заказчик вправе скорректировать или отменить запись в бокс без каких-либо штрафов при предварительном уведомлении до момента начала работ. Претензии по качеству мойки и детейлинга принимаются при приёмке автомобиля из бокса.</p>
         </div>
+
         <div class="legal-panel" role="tabpanel" id="panel-cookies" aria-labelledby="tab-cookies" hidden>
           <h3>Положение об использовании файлов Cookie</h3>
-          <p>Мы используем технические файлы cookie и локальное хранилище браузера (`localStorage`) для запоминания вашего выбора по уведомлению о cookie (чтобы оно не появлялось повторно при обновлении страницы).</p>
-          <p>На странице также встроен интерактивный виджет «Яндекс Карт» для отображения точки расположения по координатам 44.854236, 38.661281. Сторонние рекламные трекеры на сайте не используются.</p>
+          <p>Файлы cookie — это небольшие текстовые файлы, сохраняемые на устройстве при посещении сайта для запоминания настроек интерфейса и стабильной работы интерактивных элементов.</p>
+          <p><strong>1. Зачем мы используем cookie:</strong><br>Для обеспечения технической работоспособности сайта, корректной работы онлайн-калькулятора услуг, запоминания статуса закрытия уведомления о cookie (<code class="legal-code">localStorage</code> и <code class="legal-code">document.cookie</code>) и отображения карты проезда. Собираемые технические данные обезличены.</p>
+          <p><strong>2. Какие категории cookie используются:</strong><br>— <strong>Технические (обязательные):</strong> необходимы для работы калькулятора, вкладок и сохранения вашего выбора по уведомлению о cookie.<br>— <strong>Картографический виджет:</strong> встроенная карта «Яндекс Карт» (точка 44.854236, 38.661281) может сохранять технические параметры для корректной отрисовки маршрута без передачи данных запрещённым на территории РФ зарубежным сервисам.</p>
+          <p><strong>3. Управление и отключение:</strong><br>Пользователь может в любой момент ограничить или отключить сохранение файлов cookie в настройках безопасности своего браузера (Яндекс Браузер, Chrome, Safari, Firefox).</p>
         </div>
       </div>
 
       <div class="legal-modal-foot">
-        <button type="button" class="btn btn-primary legal-modal-ok" id="legal-modal-ok">ПОНЯТНО</button>
+        <span class="legal-modal-rf">Российская Федерация · ч. 5 ст. 18 152-ФЗ</span>
+        <button type="button" class="btn btn-primary legal-modal-ok" id="legal-modal-ok">ПОНЯТНО, ЗАКРЫТЬ</button>
       </div>
     </div>
   </div>
 
-  <aside class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление о файлах cookie" hidden>
-    <p class="cookie-text">
-      Мы используем технические файлы cookie для сохранения настроек и работы карты проезда. Подробнее — в
-      <button type="button" class="cookie-policy-link" data-open-legal="tab-cookies">Положении о cookie</button>.
-    </p>
+  <aside class="cookie-banner" id="cookie-banner" role="region" aria-label="Согласие на использование cookie" hidden>
+    <div class="cookie-body">
+      <span class="cookie-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z" stroke="#F97316" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="8.5" cy="14.5" r="1" fill="#F4F6F9"/>
+          <circle cx="15" cy="15.5" r="1" fill="#F4F6F9"/>
+          <circle cx="10.5" cy="10" r="1" fill="#F4F6F9"/>
+        </svg>
+      </span>
+      <p class="cookie-text">
+        Мы используем файлы cookie для корректной работы сайта и аналитики. Продолжая пользоваться сайтом, вы соглашаетесь с
+        <button type="button" class="cookie-policy-link" data-open-legal="tab-cookies">Политикой обработки cookie</button>
+        в соответствии с 152-ФЗ РФ.
+      </p>
+    </div>
     <div class="cookie-actions">
-      <button type="button" class="cookie-btn cookie-btn-accept" id="cookie-accept">ПРИНЯТЬ</button>
-      <button type="button" class="cookie-btn cookie-btn-essential" id="cookie-essential">ОБЯЗАТЕЛЬНЫЕ</button>
+      <button type="button" class="cookie-btn cookie-btn-accept" id="cookie-accept">ПРИНЯТЬ И ПРОДОЛЖИТЬ</button>
     </div>
   </aside>
 

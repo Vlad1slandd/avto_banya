@@ -34,6 +34,8 @@
   const calcExtraChips = Array.from(document.querySelectorAll("[data-calc-extra]"));
   const bodyTypeButtons = Array.from(document.querySelectorAll("[data-body-type]"));
   const noteInput = document.getElementById("calc-note");
+  const consentCheckbox = document.getElementById("consent-checkbox");
+  const consentError = document.getElementById("consent-error");
   const resetBtn = document.getElementById("calc-reset");
   const totalEl = document.getElementById("calc-total");
   const summaryEl = document.getElementById("calc-selection-summary");
@@ -258,6 +260,32 @@
     });
   }
 
+  const syncConsentState = () => {
+    const agreed = Boolean(consentCheckbox && consentCheckbox.checked);
+    if (waSubmitEl) {
+      waSubmitEl.classList.toggle("is-disabled", !agreed);
+      waSubmitEl.setAttribute("aria-disabled", String(!agreed));
+    }
+    if (agreed && consentError) {
+      consentError.hidden = true;
+    }
+  };
+
+  if (consentCheckbox) {
+    consentCheckbox.addEventListener("change", syncConsentState);
+    syncConsentState();
+  }
+
+  if (waSubmitEl) {
+    waSubmitEl.addEventListener("click", (event) => {
+      if (consentCheckbox && !consentCheckbox.checked) {
+        event.preventDefault();
+        if (consentError) consentError.hidden = false;
+        consentCheckbox.focus();
+      }
+    });
+  }
+
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       state.selectedServices.clear();
@@ -351,11 +379,10 @@
     });
   });
 
-  // Persistent Cookie Banner (never reappears after reload once accepted/selected)
-  const COOKIE_KEY = "avtobanya_cookie_consent";
+  // Persistent Cookie Banner (shows after 1.2s if not accepted, never reappears after reload)
+  const COOKIE_KEY = "cookie_consent_accepted";
   const cookieBanner = document.getElementById("cookie-banner");
   const cookieAccept = document.getElementById("cookie-accept");
-  const cookieEssential = document.getElementById("cookie-essential");
 
   const hasCookieConsent = () => {
     try {
@@ -363,31 +390,30 @@
         return true;
       }
     } catch {
-      // Ignore storage access errors in restricted modes
+      // Ignore storage access errors
     }
     return document.cookie.split(";").some((c) => c.trim().startsWith(`${COOKIE_KEY}=`));
   };
 
-  const saveCookieConsent = (choice) => {
+  const saveCookieConsent = () => {
     try {
       if (window.localStorage) {
-        localStorage.setItem(COOKIE_KEY, choice);
+        localStorage.setItem(COOKIE_KEY, "true");
       }
     } catch {
       // Ignore storage access errors
     }
-    document.cookie = `${COOKIE_KEY}=${encodeURIComponent(choice)}; max-age=31536000; path=/; SameSite=Lax`;
+    document.cookie = `${COOKIE_KEY}=true; max-age=31536000; path=/; SameSite=Lax`;
     if (cookieBanner) cookieBanner.hidden = true;
   };
 
   if (cookieBanner && !hasCookieConsent()) {
-    cookieBanner.hidden = false;
+    window.setTimeout(() => {
+      cookieBanner.hidden = false;
+    }, 1200);
   }
   if (cookieAccept) {
-    cookieAccept.addEventListener("click", () => saveCookieConsent("accepted"));
-  }
-  if (cookieEssential) {
-    cookieEssential.addEventListener("click", () => saveCookieConsent("essential"));
+    cookieAccept.addEventListener("click", saveCookieConsent);
   }
 
   // Lightbox for real studio photos
