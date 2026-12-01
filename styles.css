@@ -349,7 +349,7 @@ a {
 .hero-content {
   position: relative;
   z-index: 1;
-  margin-top: -18px;
+  margin-top: 4px;
   padding-top: 0;
   padding-bottom: 22px;
   display: flex;
@@ -359,7 +359,7 @@ a {
 }
 
 .rating-stamp {
-  display: inline-flex;
+  display: none;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
@@ -492,8 +492,9 @@ a {
   border-color: var(--border-accent);
 }
 
-/* Spec strip */
+/* Spec strip (hidden on mobile, visible on tablet/desktop) */
 .spec-strip {
+  display: none;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   padding: 14px 0;
@@ -1636,6 +1637,14 @@ a {
 @media (min-width: 640px) {
   .container {
     padding-inline: 24px;
+  }
+
+  .rating-stamp {
+    display: inline-flex;
+  }
+
+  .spec-strip {
+    display: block;
   }
 
   .spec-strip-inner {
