@@ -302,12 +302,14 @@ a {
   will-change: transform;
 }
 
-/* Hero (mobile-first: full uncropped car frame above copy, full-bleed on desktop) */
+/* Hero (mobile-first: fills full 100svh viewport cleanly, full-bleed on desktop) */
 .hero {
   position: relative;
+  min-height: 100svh;
   padding-top: 96px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   background: var(--bg-ground);
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
@@ -316,7 +318,8 @@ a {
 .hero-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  flex: 1 1 auto;
+  min-height: 240px;
   overflow: hidden;
 }
 
@@ -1673,6 +1676,8 @@ a {
     position: absolute;
     inset: 0;
     z-index: 0;
+    flex: none;
+    min-height: 0;
     aspect-ratio: auto;
   }
 
