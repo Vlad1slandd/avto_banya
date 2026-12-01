@@ -1671,7 +1671,9 @@ a {
     min-height: 100svh;
     max-height: 860px;
     padding-top: 64px;
+    padding-bottom: 0;
     flex-direction: row;
+    justify-content: flex-start;
     align-items: flex-end;
   }
 
