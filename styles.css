@@ -1242,6 +1242,7 @@ a {
   height: 100%;
   border: 0;
   background: transparent;
+  filter: invert(0.92) hue-rotate(180deg) contrast(0.92) saturate(0.75);
 }
 
 .map-bar {
@@ -1255,28 +1256,11 @@ a {
   border-top: 1px solid var(--border-subtle);
 }
 
-.coords-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 4px 6px;
-  border: 1px solid transparent;
-  background: transparent;
+.map-address-label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.coords-btn:hover {
-  border-color: var(--border-subtle);
-}
-
-.coords-status {
-  color: var(--accent-hover);
-  font-size: 0.6875rem;
+  color: var(--text-secondary);
 }
 
 .map-route-link {
