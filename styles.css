@@ -1236,11 +1236,13 @@ a {
 }
 
 .map-frame iframe {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   z-index: 2;
   display: block;
   width: 100%;
-  height: calc(100% + 96px);
+  height: calc(100% + 125px);
   border: 0;
   background: transparent;
 }
