@@ -307,9 +307,10 @@ a {
   position: relative;
   min-height: 100svh;
   padding-top: 96px;
+  padding-bottom: 132px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   background: var(--bg-ground);
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
@@ -318,8 +319,7 @@ a {
 .hero-media {
   position: relative;
   width: 100%;
-  flex: 1 1 auto;
-  min-height: 240px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
 }
 
