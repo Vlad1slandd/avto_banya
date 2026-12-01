@@ -127,13 +127,12 @@ a {
   right: 0;
   z-index: 40;
   background: linear-gradient(180deg, rgba(5, 6, 8, 0.78) 0%, rgba(5, 6, 8, 0.35) 72%, rgba(5, 6, 8, 0) 100%);
-  border-bottom: 1px solid transparent;
-  transition: background-color var(--dur-med) var(--ease-out), border-color var(--dur-med) var(--ease-out);
+  border-bottom: 0;
+  transition: background-color var(--dur-med) var(--ease-out);
 }
 
 .topbar.is-scrolled {
   background: rgba(5, 6, 8, 0.94);
-  border-bottom-color: var(--border-subtle);
 }
 
 .topbar-inner {
